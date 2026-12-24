@@ -17,7 +17,7 @@
     "name": "Stabilizator nastawny LM317",
     "author": "Gryfid",
     "description": "Daje napięcie od 1,25 V do około 25 V, ustawiane potencjometrem RV1. Na wejściu potrzebuje co najmniej 3 V więcej. Bez radiatora oddaje najwyżej około 2 W ciepła.",
-    "version": "1.0",
+    "version": "1.1",
     "category": "Zasilanie",
     "tags": [
       "LM317",

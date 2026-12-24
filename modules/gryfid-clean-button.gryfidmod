@@ -17,7 +17,7 @@
     "name": "Przycisk bez drgań",
     "author": "Gryfid",
     "description": "Przycisk podłączony między IN a GND daje na wyjściu jeden czysty impuls bez drgań styków: OUT = 1, dopóki przycisk jest wciśnięty.",
-    "version": "1.0",
+    "version": "1.1",
     "category": "Sterowanie",
     "tags": [
       "przycisk",
