@@ -17,7 +17,7 @@
     "name": "Czujnik zmierzchu",
     "author": "Gryfid",
     "description": "OUT = 1, gdy jest ciemno. Próg ustawia potencjometr RV1. Rezystor R3 daje histerezę, dzięki której wyjście nie miga o zmierzchu. Światło zmienisz w panelu Otoczenie.",
-    "version": "1.0",
+    "version": "1.1",
     "category": "Czujniki",
     "tags": [
       "światło",
