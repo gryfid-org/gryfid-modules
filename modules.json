@@ -1,0 +1,295 @@
+{
+ "format": "gryfidmods/1",
+ "modules": [
+  {
+   "id": "gryfid-clean-button",
+   "version": "1.0",
+   "file": "gryfid-clean-button--1.0.gryfidmod",
+   "size": 2911,
+   "sha256": "36337abad03c51097d5d46e8e01efa8530c93b7db89f6a22a45095b95e815f45",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "Button without bounce",
+     "category": "Control",
+     "description": "A button between IN and GND gives one clean pulse at the output, without the bouncing of its contacts: OUT = 1 as long as the button is pressed."
+    },
+    "pl": {
+     "name": "Przycisk bez drgań",
+     "description": "Przycisk podłączony między IN a GND daje na wyjściu jeden czysty impuls bez drgań styków: OUT = 1, dopóki przycisk jest wciśnięty.",
+     "category": "Sterowanie"
+    }
+   },
+   "pins": [
+    {
+     "name": "IN",
+     "way": "in"
+    },
+    {
+     "name": "VCC",
+     "way": "power"
+    },
+    null,
+    {
+     "name": "OUT",
+     "way": "out"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    null
+   ],
+   "colour": "#1f6f4a",
+   "tags": [
+    "przycisk",
+    "drgania styków",
+    "74HC14"
+   ]
+  },
+  {
+   "id": "gryfid-dusk-sensor",
+   "version": "1.0",
+   "file": "gryfid-dusk-sensor--1.0.gryfidmod",
+   "size": 3032,
+   "sha256": "2a3945556752e2b7028621721325ba92f25f091227ffae50a4e06dd4eb7169dc",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "Dusk sensor",
+     "category": "Sensors",
+     "description": "OUT = 1 when it is dark. The potentiometer RV1 sets the threshold. The resistor R3 gives hysteresis, so that the output does not flicker at dusk. You change the light in the Environment panel."
+    },
+    "pl": {
+     "name": "Czujnik zmierzchu",
+     "description": "OUT = 1, gdy jest ciemno. Próg ustawia potencjometr RV1. Rezystor R3 daje histerezę, dzięki której wyjście nie miga o zmierzchu. Światło zmienisz w panelu Otoczenie.",
+     "category": "Czujniki"
+    }
+   },
+   "pins": [
+    {
+     "name": "VCC",
+     "way": "power"
+    },
+    null,
+    null,
+    {
+     "name": "OUT",
+     "way": "out"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    null
+   ],
+   "colour": "#1f6f4a",
+   "tags": [
+    "światło",
+    "fotorezystor",
+    "LM393"
+   ]
+  },
+  {
+   "id": "gryfid-l293d-motor-driver",
+   "version": "1.0",
+   "file": "gryfid-l293d-motor-driver--1.0.gryfidmod",
+   "size": 3598,
+   "sha256": "2f675f22b67eb2711e393570081c187f40ec3c68276a4fda426dce5e12e3904b",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "Motor driver L293D",
+     "category": "Control",
+     "description": "Turns a motor both ways: IN1 = 1 and IN2 = 0 one way, the opposite the other way, two equal levels stop it. PWM at EN changes the speed. VM is the supply of the motor, from 4.5 V, and VCC is 5 V. Up to 0.6 A."
+    },
+    "pl": {
+     "name": "Sterownik silnika L293D",
+     "description": "Kręci silnikiem w obie strony: IN1 = 1 i IN2 = 0 w jedną, odwrotnie w drugą, dwa takie same stany zatrzymują. PWM na EN zmienia prędkość. VM to zasilanie silnika, od 4,5 V, a VCC to 5 V. Do 0,6 A.",
+     "category": "Sterowanie"
+    }
+   },
+   "pins": [
+    {
+     "name": "IN1",
+     "way": "in"
+    },
+    {
+     "name": "IN2",
+     "way": "in"
+    },
+    {
+     "name": "EN",
+     "way": "in"
+    },
+    {
+     "name": "VM",
+     "way": "power"
+    },
+    {
+     "name": "OUT1",
+     "way": "out"
+    },
+    {
+     "name": "OUT2",
+     "way": "out"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    {
+     "name": "VCC",
+     "way": "power"
+    }
+   ],
+   "colour": "#7a1f2b",
+   "tags": [
+    "L293D",
+    "silnik",
+    "mostek H",
+    "PWM"
+   ]
+  },
+  {
+   "id": "gryfid-lm317",
+   "version": "1.0",
+   "file": "gryfid-lm317--1.0.gryfidmod",
+   "size": 2340,
+   "sha256": "c4423e75d24bddc3d3dbc75e611c934f3b0bf07cd184362c958364a6cc34ce2a",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "Adjustable regulator LM317",
+     "category": "Power",
+     "description": "Gives a voltage from 1.25 V to about 25 V, set with the potentiometer RV1. The input needs at least 3 V more. Without a heat sink it gets rid of about 2 W of heat at most."
+    },
+    "pl": {
+     "name": "Stabilizator nastawny LM317",
+     "description": "Daje napięcie od 1,25 V do około 25 V, ustawiane potencjometrem RV1. Na wejściu potrzebuje co najmniej 3 V więcej. Bez radiatora oddaje najwyżej około 2 W ciepła.",
+     "category": "Zasilanie"
+    }
+   },
+   "pins": [
+    {
+     "name": "IN",
+     "way": "in"
+    },
+    null,
+    null,
+    {
+     "name": "OUT",
+     "way": "out"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    null
+   ],
+   "colour": "#1d4f91",
+   "tags": [
+    "LM317",
+    "napięcie",
+    "zasilacz"
+   ]
+  },
+  {
+   "id": "gryfid-lm386-amplifier",
+   "version": "1.0",
+   "file": "gryfid-lm386-amplifier--1.0.gryfidmod",
+   "size": 2967,
+   "sha256": "aa204aa3086d9d9c8391dbe71d0db6ffa8a8cef703c85206fc6a0b2e5d0f94e3",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "Loudspeaker amplifier LM386",
+     "category": "Amplifiers",
+     "description": "Amplifies sound up to 20 times and drives an 8 Ω loudspeaker between OUT and GND. Supply from 5 V to 12 V. The potentiometer RV1 sets the volume."
+    },
+    "pl": {
+     "name": "Wzmacniacz głośnikowy LM386",
+     "description": "Wzmacnia dźwięk do 20 razy i zasila głośnik 8 Ω podłączony między OUT a GND. Zasilanie od 5 V do 12 V. Głośność ustawia potencjometr RV1.",
+     "category": "Wzmacniacze"
+    }
+   },
+   "pins": [
+    {
+     "name": "IN",
+     "way": "in"
+    },
+    {
+     "name": "VCC",
+     "way": "power"
+    },
+    null,
+    {
+     "name": "OUT",
+     "way": "out"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    null
+   ],
+   "colour": "#1f6f4a",
+   "tags": [
+    "LM386",
+    "audio",
+    "głośnik"
+   ]
+  },
+  {
+   "id": "gryfid-relay-5v",
+   "version": "1.0",
+   "file": "gryfid-relay-5v--1.0.gryfidmod",
+   "size": 3123,
+   "sha256": "5d055e0e08844f64bacbf905b5334a0b6f9c20ac6b4a5ec595b1094c6adabc96",
+   "author": "Gryfid",
+   "words": {
+    "en": {
+     "name": "5 V relay with driver",
+     "category": "Control",
+     "description": "IN = 1 switches the contacts: COM is joined to NO instead of NC. The input takes about 4 mA, so a pin of an Arduino is enough. The diode D1 protects the transistor, and the LED shows that the relay is on."
+    },
+    "pl": {
+     "name": "Przekaźnik 5 V ze sterowaniem",
+     "description": "IN = 1 przełącza styki: COM łączy się z NO zamiast z NC. Wejście bierze około 4 mA, więc wystarczy pin Arduino. Dioda D1 chroni tranzystor, a LED pokazuje, że przekaźnik jest włączony.",
+     "category": "Sterowanie"
+    }
+   },
+   "pins": [
+    {
+     "name": "IN",
+     "way": "in"
+    },
+    {
+     "name": "COM",
+     "way": "io"
+    },
+    {
+     "name": "NO",
+     "way": "io"
+    },
+    {
+     "name": "GND",
+     "way": "power"
+    },
+    {
+     "name": "VCC",
+     "way": "power"
+    },
+    {
+     "name": "NC",
+     "way": "io"
+    }
+   ],
+   "colour": "#7a1f2b",
+   "tags": [
+    "przekaźnik",
+    "styki"
+   ]
+  }
+ ]
+}
