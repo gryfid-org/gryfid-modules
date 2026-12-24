@@ -1,0 +1,12 @@
+{
+  "en": {
+    "name": "5 V relay with driver",
+    "category": "Control",
+    "description": "IN = 1 switches the contacts: COM is joined to NO instead of NC. The input takes about 4 mA, so a pin of an Arduino is enough. The diode D1 protects the transistor, and the LED shows that the relay is on."
+  },
+  "pl": {
+    "name": "Przekaźnik 5 V ze sterowaniem",
+    "description": "IN = 1 przełącza styki: COM łączy się z NO zamiast z NC. Wejście bierze około 4 mA, więc wystarczy pin Arduino. Dioda D1 chroni tranzystor, a LED pokazuje, że przekaźnik jest włączony.",
+    "category": "Sterowanie"
+  }
+}

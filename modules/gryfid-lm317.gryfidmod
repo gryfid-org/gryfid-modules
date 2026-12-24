@@ -1,0 +1,130 @@
+{
+  "format": "gryfidmod/1",
+  "module": {
+    "id": "gryfid-lm317",
+    "name": "Stabilizator nastawny LM317",
+    "author": "Gryfid",
+    "description": "Daje napięcie od 1,25 V do około 25 V, ustawiane potencjometrem RV1. Na wejściu potrzebuje co najmniej 3 V więcej. Bez radiatora oddaje najwyżej około 2 W ciepła.",
+    "version": "1.0",
+    "category": "Zasilanie",
+    "tags": [
+      "LM317",
+      "napięcie",
+      "zasilacz"
+    ],
+    "colour": "#1d4f91",
+    "pins": [
+      {
+        "name": "IN",
+        "port": "+",
+        "way": "in"
+      },
+      null,
+      null,
+      {
+        "name": "OUT",
+        "port": "X1",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "RV1:pot",
+        "label": "Napięcie"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "LM317",
+          "holes": [
+            "h17",
+            "h18",
+            "h19"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "R",
+          "value": "240R",
+          "holes": [
+            "f20",
+            "f17"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "RV",
+          "value": "4.7k",
+          "holes": [
+            "i17",
+            "i16",
+            "i15"
+          ],
+          "ref": "RV1",
+          "pot": 15.3
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "T+14",
+            "T-14"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "C_ELECTROLYTIC",
+          "value": "1u",
+          "holes": [
+            "i20",
+            "B-20"
+          ],
+          "ref": "C2"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "j18"
+          ],
+          "ref": "X1"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "j19",
+          "B+19"
+        ],
+        [
+          "j15",
+          "B-15"
+        ],
+        [
+          "j16",
+          "B-16"
+        ],
+        [
+          "g18",
+          "g20"
+        ]
+      ],
+      "volts": 15,
+      "lowest": "a"
+    }
+  }
+}

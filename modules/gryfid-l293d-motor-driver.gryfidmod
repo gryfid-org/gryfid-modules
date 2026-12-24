@@ -1,0 +1,199 @@
+{
+  "format": "gryfidmod/1",
+  "module": {
+    "id": "gryfid-l293d-motor-driver",
+    "name": "Sterownik silnika L293D",
+    "author": "Gryfid",
+    "description": "Kręci silnikiem w obie strony: IN1 = 1 i IN2 = 0 w jedną, odwrotnie w drugą, dwa takie same stany zatrzymują. PWM na EN zmienia prędkość. VM to zasilanie silnika, od 4,5 V, a VCC to 5 V. Do 0,6 A.",
+    "version": "1.0",
+    "category": "Sterowanie",
+    "tags": [
+      "L293D",
+      "silnik",
+      "mostek H",
+      "PWM"
+    ],
+    "colour": "#7a1f2b",
+    "pins": [
+      {
+        "name": "IN1",
+        "port": "X1",
+        "way": "in"
+      },
+      {
+        "name": "IN2",
+        "port": "X2",
+        "way": "in"
+      },
+      {
+        "name": "EN",
+        "port": "X3",
+        "way": "in"
+      },
+      {
+        "name": "VM",
+        "port": "X6",
+        "way": "power"
+      },
+      {
+        "name": "OUT1",
+        "port": "X4",
+        "way": "out"
+      },
+      {
+        "name": "OUT2",
+        "port": "X5",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      {
+        "name": "VCC",
+        "port": "+",
+        "way": "power"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "L293D",
+          "holes": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "f20",
+            "f19",
+            "f18",
+            "f17",
+            "f16",
+            "f15",
+            "f14",
+            "f13"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "T+17",
+            "T-17"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "C_ELECTROLYTIC",
+          "value": "100u",
+          "holes": [
+            "a20",
+            "T-20"
+          ],
+          "ref": "C2"
+        },
+        {
+          "type": "PORT_IN",
+          "value": "IN1",
+          "holes": [
+            "d14"
+          ],
+          "ref": "X1"
+        },
+        {
+          "type": "PORT_IN",
+          "value": "IN2",
+          "holes": [
+            "d19"
+          ],
+          "ref": "X2"
+        },
+        {
+          "type": "PORT_IN",
+          "value": "EN",
+          "holes": [
+            "d13"
+          ],
+          "ref": "X3"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT1",
+          "holes": [
+            "b15"
+          ],
+          "ref": "X4"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT2",
+          "holes": [
+            "b18"
+          ],
+          "ref": "X5"
+        },
+        {
+          "type": "PORT_POWER",
+          "value": "VM",
+          "holes": [
+            "d20"
+          ],
+          "ref": "X6",
+          "set": {
+            "output_voltage": 9
+          }
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "j13",
+          "B+13"
+        ],
+        [
+          "j14",
+          "B-14"
+        ],
+        [
+          "j16",
+          "B-16"
+        ],
+        [
+          "a16",
+          "T-16"
+        ],
+        [
+          "j17",
+          "B-17"
+        ],
+        [
+          "a17",
+          "T-19"
+        ],
+        [
+          "j19",
+          "B-19"
+        ],
+        [
+          "j20",
+          "B-20"
+        ]
+      ],
+      "volts": 5,
+      "lowest": "a"
+    }
+  }
+}
