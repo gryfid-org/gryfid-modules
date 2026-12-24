@@ -1,0 +1,50 @@
+# Checks the modules. On the main branch it also puts them into the release "modules", where GitHub counts their downloads, together with
+# the list Studio reads (modules.json) and, once a day, with a record of the downloads (downloads.txt).
+name: modules
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["modules/**", ".github/**"]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/build.py
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 .github/build.py dist
+          gh release view modules >/dev/null 2>&1 || gh release create modules --target main --title "Modules for Gryfid Studio" --notes "Studio fetches the modules from here: Modules tab, Download more modules."
+          gh api "repos/$GH_REPO/releases/tags/modules" > release.json
+          there="$(jq -r '.assets[] | [.name, .digest] | @tsv' release.json)"
+          for file in dist/files/*; do
+            name="$(basename "$file")"
+            old="$(awk -F'\t' -v n="$name" '$1 == n { print $2 }' <<<"$there")"
+            if [ -z "$old" ]; then gh release upload modules "$file"
+            elif [ "$old" != "sha256:$(sha256sum "$file" | cut -d' ' -f1)" ]; then echo "$name is out already and has changed: give it a higher version" >&2; exit 1; fi
+          done
+          # The list last, when all its files are there.
+          old="$(awk -F'\t' '$1 == "modules.json" { print $2 }' <<<"$there")"
+          [ "$old" = "sha256:$(sha256sum dist/modules.json | cut -d' ' -f1)" ] || gh release upload modules dist/modules.json --clobber
+          if grep -q '^downloads.txt' <<<"$there"; then gh release download modules --pattern downloads.txt; cp downloads.txt before.txt; fi
+          python3 .github/count.py "$(date -u +%F)" < release.json
+          cmp -s before.txt downloads.txt || gh release upload modules downloads.txt --clobber

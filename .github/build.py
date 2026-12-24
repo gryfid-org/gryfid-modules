@@ -58,18 +58,11 @@ def one(path):
     tags = m.get("tags") or []
     need(isinstance(tags, list) and len(tags) <= 40 and all(text(t, 60, True) for t in tags), "the tags are not right")
 
-    words = {"en": {"name": m.get("name"), "description": m.get("description"), "category": m.get("category")}}
-    beside = path.with_suffix(".json")
-    if beside.exists():
-        try:
-            words = json.loads(beside.read_text("utf-8"))
-        except ValueError:
-            words = None
-        if not need(isinstance(words, dict) and words and all(re.fullmatch(r"[a-z]{2,3}", k) and isinstance(w, dict) and text(w.get("name"), 60, True) and text(w.get("description"), 4000) and text(w.get("category"), 60)
-                    and set(w) <= {"name", "description", "category"} for k, w in words.items()), f"{beside.name}: each language needs a name, and may have a description and a category"):
-            words = {}
-        else:
-            need("en" in words, f"{beside.name}: the English texts are missing")
+    # Texts in several languages may stand beside the module in its file; otherwise its own are taken for English ones.
+    words = paper.get("words") or {"en": {k: m.get(k) for k in ("name", "description", "category")}}
+    if need(isinstance(words, dict) and all(re.fullmatch(r"[a-z]{2,3}", k) and isinstance(w, dict) and text(w.get("name"), 60, True) and text(w.get("description"), 4000) and text(w.get("category"), 60)
+            and set(w) <= {"name", "description", "category"} for k, w in words.items()), "words: each language needs a name, and may have a description and a category"):
+        need("en" in words, "words: the English texts are missing")
     if wrong:
         return None, wrong
     entry = {
@@ -85,10 +78,8 @@ def one(path):
 def main():
     entries, bad = [], 0
     for path in sorted((ROOT / "modules").iterdir()):
-        if path.suffix == ".json":
-            wrong = [] if path.with_suffix(END).exists() else ["there is no module of this name"]
-        elif path.suffix != END:
-            wrong = [f"only {END} and .json files belong here"]
+        if path.suffix != END:
+            wrong = [f"only {END} files belong here"]
         else:
             entry, wrong = one(path)
             if entry:

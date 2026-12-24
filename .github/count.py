@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds a line to downloads.txt when more was downloaded since the last one.
+"""Adds a line to the file downloads.txt in the current folder when more was downloaded since the last one.
 
   gh api repos/OWNER/REPO/releases/tags/modules | count.py <date>
 
@@ -8,7 +8,7 @@ GitHub counts the downloads of every file of a release. All versions of a module
 import json, sys
 from pathlib import Path
 
-book = Path(__file__).resolve().parent.parent / "downloads.txt"
+book = Path("downloads.txt")
 counts = {}
 for a in json.load(sys.stdin)["assets"]:
     ident = a["name"].rpartition("--")[0]
