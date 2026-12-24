@@ -1,0 +1,3 @@
+Downloads of the modules, as counted by GitHub. A new line comes on days on which something changed.
+
+2026-12-24  0 in all: gryfid-clean-button 0, gryfid-dusk-sensor 0, gryfid-l293d-motor-driver 0, gryfid-lm317 0, gryfid-lm386-amplifier 0, gryfid-relay-5v 0
