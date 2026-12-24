@@ -17,7 +17,7 @@
     "name": "Sterownik silnika L293D",
     "author": "Gryfid",
     "description": "Kręci silnikiem w obie strony: IN1 = 1 i IN2 = 0 w jedną, odwrotnie w drugą, dwa takie same stany zatrzymują. PWM na EN zmienia prędkość. VM to zasilanie silnika, od 4,5 V, a VCC to 5 V. Do 0,6 A.",
-    "version": "1.0",
+    "version": "1.1",
     "category": "Sterowanie",
     "tags": [
       "L293D",
