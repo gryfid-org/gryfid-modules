@@ -1,0 +1,164 @@
+{
+  "format": "gryfidmod/1",
+  "module": {
+    "id": "gryfid-lm386-amplifier",
+    "name": "Wzmacniacz głośnikowy LM386",
+    "author": "Gryfid",
+    "description": "Wzmacnia dźwięk do 20 razy i zasila głośnik 8 Ω podłączony między OUT a GND. Zasilanie od 5 V do 12 V. Głośność ustawia potencjometr RV1.",
+    "version": "1.0",
+    "category": "Wzmacniacze",
+    "tags": [
+      "LM386",
+      "audio",
+      "głośnik"
+    ],
+    "colour": "#1f6f4a",
+    "pins": [
+      {
+        "name": "IN",
+        "port": "X1",
+        "way": "in"
+      },
+      {
+        "name": "VCC",
+        "port": "+",
+        "way": "power"
+      },
+      null,
+      {
+        "name": "OUT",
+        "port": "X2",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "RV1:pot",
+        "label": "Głośność"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "LM386",
+          "holes": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "f18",
+            "f17",
+            "f16",
+            "f15"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "RV",
+          "value": "10k",
+          "holes": [
+            "c18",
+            "c19",
+            "c20"
+          ],
+          "ref": "RV1"
+        },
+        {
+          "type": "C_ELECTROLYTIC",
+          "value": "10u",
+          "holes": [
+            "i16",
+            "B-16"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "C",
+          "value": "47n",
+          "holes": [
+            "g18",
+            "g14"
+          ],
+          "ref": "C2"
+        },
+        {
+          "type": "R",
+          "value": "10R",
+          "holes": [
+            "i14",
+            "B-14"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "C_ELECTROLYTIC",
+          "value": "220u",
+          "holes": [
+            "j18",
+            "j20"
+          ],
+          "ref": "C3"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "T+16",
+            "T-16"
+          ],
+          "ref": "C4"
+        },
+        {
+          "type": "PORT_IN",
+          "value": "IN",
+          "holes": [
+            "a20"
+          ],
+          "ref": "X1"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "f20"
+          ],
+          "ref": "X2"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "j17",
+          "B+17"
+        ],
+        [
+          "a16",
+          "T-17"
+        ],
+        [
+          "a18",
+          "T-19"
+        ],
+        [
+          "b17",
+          "b19"
+        ]
+      ],
+      "volts": 9,
+      "lowest": "a"
+    }
+  }
+}

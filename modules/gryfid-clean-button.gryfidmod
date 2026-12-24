@@ -1,0 +1,167 @@
+{
+  "format": "gryfidmod/1",
+  "module": {
+    "id": "gryfid-clean-button",
+    "name": "Przycisk bez drgań",
+    "author": "Gryfid",
+    "description": "Przycisk podłączony między IN a GND daje na wyjściu jeden czysty impuls bez drgań styków: OUT = 1, dopóki przycisk jest wciśnięty.",
+    "version": "1.0",
+    "category": "Sterowanie",
+    "tags": [
+      "przycisk",
+      "drgania styków",
+      "74HC14"
+    ],
+    "colour": "#1f6f4a",
+    "pins": [
+      {
+        "name": "IN",
+        "port": "X1",
+        "way": "in"
+      },
+      {
+        "name": "VCC",
+        "port": "+",
+        "way": "power"
+      },
+      null,
+      {
+        "name": "OUT",
+        "port": "X2",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "C1:value",
+        "label": "C1 (czas)"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "74HC14",
+          "holes": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "f23",
+            "f22",
+            "f21",
+            "f20",
+            "f19",
+            "f18",
+            "f17"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "T+13",
+            "b13"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "d13",
+            "d17"
+          ],
+          "ref": "R2"
+        },
+        {
+          "type": "C",
+          "value": "1u",
+          "holes": [
+            "a17",
+            "T-17"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "T+19",
+            "T-19"
+          ],
+          "ref": "C2"
+        },
+        {
+          "type": "PORT_IN",
+          "value": "IN",
+          "holes": [
+            "d12"
+          ],
+          "ref": "X1"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "d18"
+          ],
+          "ref": "X2"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "j17",
+          "B+17"
+        ],
+        [
+          "j18",
+          "B-19"
+        ],
+        [
+          "a19",
+          "T-20"
+        ],
+        [
+          "j20",
+          "B-20"
+        ],
+        [
+          "a21",
+          "T-21"
+        ],
+        [
+          "j22",
+          "B-22"
+        ],
+        [
+          "a23",
+          "T-23"
+        ],
+        [
+          "e13",
+          "e12"
+        ]
+      ],
+      "volts": 5,
+      "lowest": "a"
+    }
+  }
+}

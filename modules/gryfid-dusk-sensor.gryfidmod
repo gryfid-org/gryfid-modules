@@ -1,0 +1,172 @@
+{
+  "format": "gryfidmod/1",
+  "module": {
+    "id": "gryfid-dusk-sensor",
+    "name": "Czujnik zmierzchu",
+    "author": "Gryfid",
+    "description": "OUT = 1, gdy jest ciemno. Próg ustawia potencjometr RV1. Rezystor R3 daje histerezę, dzięki której wyjście nie miga o zmierzchu. Światło zmienisz w panelu Otoczenie.",
+    "version": "1.0",
+    "category": "Czujniki",
+    "tags": [
+      "światło",
+      "fotorezystor",
+      "LM393"
+    ],
+    "colour": "#1f6f4a",
+    "pins": [
+      {
+        "name": "VCC",
+        "port": "+",
+        "way": "power"
+      },
+      null,
+      null,
+      {
+        "name": "OUT",
+        "port": "X1",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "RV1:pot",
+        "label": "Próg"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "LM393",
+          "holes": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "f17",
+            "f16",
+            "f15",
+            "f14"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "LDR",
+          "holes": [
+            "T+15",
+            "a15"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "c15",
+            "c19"
+          ],
+          "ref": "R2"
+        },
+        {
+          "type": "RV",
+          "value": "10k",
+          "holes": [
+            "e19",
+            "e20",
+            "e21"
+          ],
+          "ref": "RV1"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "a20",
+            "a16"
+          ],
+          "ref": "R4"
+        },
+        {
+          "type": "R",
+          "value": "470k",
+          "holes": [
+            "d16",
+            "d13"
+          ],
+          "ref": "R3"
+        },
+        {
+          "type": "R",
+          "value": "4.7k",
+          "holes": [
+            "T+13",
+            "b13"
+          ],
+          "ref": "R5"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "B+17",
+            "B-17"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "b14"
+          ],
+          "ref": "X1"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "j14",
+          "B+14"
+        ],
+        [
+          "j16",
+          "B+16"
+        ],
+        [
+          "a21",
+          "T+21"
+        ],
+        [
+          "j17",
+          "B-19"
+        ],
+        [
+          "a17",
+          "T-17"
+        ],
+        [
+          "a19",
+          "T-19"
+        ],
+        [
+          "c14",
+          "c13"
+        ]
+      ],
+      "volts": 5,
+      "lowest": "a"
+    }
+  }
+}
