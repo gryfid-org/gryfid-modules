@@ -1,5 +1,17 @@
 {
   "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "Adjustable regulator LM317",
+      "category": "Power",
+      "description": "Gives a voltage from 1.25 V to about 25 V, set with the potentiometer RV1. The input needs at least 3 V more. Without a heat sink it gets rid of about 2 W of heat at most."
+    },
+    "pl": {
+      "name": "Stabilizator nastawny LM317",
+      "description": "Daje napięcie od 1,25 V do około 25 V, ustawiane potencjometrem RV1. Na wejściu potrzebuje co najmniej 3 V więcej. Bez radiatora oddaje najwyżej około 2 W ciepła.",
+      "category": "Zasilanie"
+    }
+  },
   "module": {
     "id": "gryfid-lm317",
     "name": "Stabilizator nastawny LM317",

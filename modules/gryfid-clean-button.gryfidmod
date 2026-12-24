@@ -1,5 +1,17 @@
 {
   "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "Button without bounce",
+      "category": "Control",
+      "description": "A button between IN and GND gives one clean pulse at the output, without the bouncing of its contacts: OUT = 1 as long as the button is pressed."
+    },
+    "pl": {
+      "name": "Przycisk bez drgań",
+      "description": "Przycisk podłączony między IN a GND daje na wyjściu jeden czysty impuls bez drgań styków: OUT = 1, dopóki przycisk jest wciśnięty.",
+      "category": "Sterowanie"
+    }
+  },
   "module": {
     "id": "gryfid-clean-button",
     "name": "Przycisk bez drgań",

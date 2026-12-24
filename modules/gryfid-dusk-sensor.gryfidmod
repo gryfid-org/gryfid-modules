@@ -1,5 +1,17 @@
 {
   "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "Dusk sensor",
+      "category": "Sensors",
+      "description": "OUT = 1 when it is dark. The potentiometer RV1 sets the threshold. The resistor R3 gives hysteresis, so that the output does not flicker at dusk. You change the light in the Environment panel."
+    },
+    "pl": {
+      "name": "Czujnik zmierzchu",
+      "description": "OUT = 1, gdy jest ciemno. Próg ustawia potencjometr RV1. Rezystor R3 daje histerezę, dzięki której wyjście nie miga o zmierzchu. Światło zmienisz w panelu Otoczenie.",
+      "category": "Czujniki"
+    }
+  },
   "module": {
     "id": "gryfid-dusk-sensor",
     "name": "Czujnik zmierzchu",
