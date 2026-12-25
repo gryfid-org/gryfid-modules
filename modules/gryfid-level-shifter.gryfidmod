@@ -1,0 +1,197 @@
+{
+  "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "Level shifter 3.3 V and 5 V",
+      "category": "Control",
+      "description": "Joins two lines of a 3.3 V circuit (LV1, LV2) with a 5 V circuit (HV1, HV2) in both directions. Fits I2C, 1-Wire and slow signals, up to about 100 kHz. LV is the 3.3 V supply, HV the 5 V one."
+    },
+    "pl": {
+      "name": "Konwerter poziomów 3,3 V i 5 V",
+      "description": "Łączy dwie linie układu na 3,3 V (LV1, LV2) z układem na 5 V (HV1, HV2) w obie strony. Pasuje do I2C, 1-Wire i wolnych sygnałów, do około 100 kHz. LV to zasilanie 3,3 V, HV to 5 V.",
+      "category": "Sterowanie"
+    }
+  },
+  "module": {
+    "id": "gryfid-level-shifter",
+    "name": "Konwerter poziomów 3,3 V i 5 V",
+    "author": "Gryfid",
+    "description": "Łączy dwie linie układu na 3,3 V (LV1, LV2) z układem na 5 V (HV1, HV2) w obie strony. Pasuje do I2C, 1-Wire i wolnych sygnałów, do około 100 kHz. LV to zasilanie 3,3 V, HV to 5 V.",
+    "version": "1.0",
+    "category": "Sterowanie",
+    "tags": [
+      "poziomy",
+      "3,3 V",
+      "I2C"
+    ],
+    "colour": "#1d4f91",
+    "pins": [
+      {
+        "name": "LV1",
+        "port": "X2",
+        "way": "io"
+      },
+      {
+        "name": "HV1",
+        "port": "X3",
+        "way": "io"
+      },
+      {
+        "name": "LV2",
+        "port": "X4",
+        "way": "io"
+      },
+      {
+        "name": "HV2",
+        "port": "X5",
+        "way": "io"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      {
+        "name": "HV",
+        "port": "+",
+        "way": "power"
+      },
+      {
+        "name": "LV",
+        "port": "X1",
+        "way": "power"
+      },
+      null
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "2N7000",
+          "holes": [
+            "f14",
+            "f15",
+            "f16"
+          ],
+          "ref": "Q1"
+        },
+        {
+          "type": "2N7000",
+          "holes": [
+            "f18",
+            "f19",
+            "f20"
+          ],
+          "ref": "Q2"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "h19",
+            "h14"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "B+16",
+            "j16"
+          ],
+          "ref": "R2"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "g15",
+            "g18"
+          ],
+          "ref": "R3"
+        },
+        {
+          "type": "R",
+          "value": "10k",
+          "holes": [
+            "B+20",
+            "j20"
+          ],
+          "ref": "R4"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "j15",
+            "B-15"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "PORT_POWER",
+          "value": "LV",
+          "holes": [
+            "j19"
+          ],
+          "ref": "X1",
+          "set": {
+            "output_voltage": 3.3
+          }
+        },
+        {
+          "type": "PORT_IO",
+          "value": "LV1",
+          "holes": [
+            "j14"
+          ],
+          "ref": "X2"
+        },
+        {
+          "type": "PORT_IO",
+          "value": "HV1",
+          "holes": [
+            "j17"
+          ],
+          "ref": "X3"
+        },
+        {
+          "type": "PORT_IO",
+          "value": "LV2",
+          "holes": [
+            "j18"
+          ],
+          "ref": "X4"
+        },
+        {
+          "type": "PORT_IO",
+          "value": "HV2",
+          "holes": [
+            "g20"
+          ],
+          "ref": "X5"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "i16",
+          "i17"
+        ],
+        [
+          "i15",
+          "i19"
+        ]
+      ],
+      "volts": 5,
+      "lowest": "a"
+    }
+  }
+}
