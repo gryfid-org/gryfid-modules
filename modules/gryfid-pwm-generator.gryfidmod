@@ -1,0 +1,180 @@
+{
+  "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "PWM generator with a knob",
+      "category": "Generators",
+      "description": "Gives a square wave of about 1.4 kHz in which the potentiometer RV1 sets the time it is on, from a few to more than 90 percent. With a transistor at the output it sets the brightness of LEDs or the speed of a motor."
+    },
+    "pl": {
+      "name": "Generator PWM z regulacją",
+      "description": "Daje prostokąt około 1,4 kHz, w którym potencjometr RV1 ustawia czas włączenia od kilku do ponad 90 procent. Z tranzystorem na wyjściu reguluje jasność diod albo prędkość silnika.",
+      "category": "Generatory"
+    }
+  },
+  "module": {
+    "id": "gryfid-pwm-generator",
+    "name": "Generator PWM z regulacją",
+    "author": "Gryfid",
+    "description": "Daje prostokąt około 1,4 kHz, w którym potencjometr RV1 ustawia czas włączenia od kilku do ponad 90 procent. Z tranzystorem na wyjściu reguluje jasność diod albo prędkość silnika.",
+    "version": "1.0",
+    "category": "Generatory",
+    "tags": [
+      "555",
+      "PWM",
+      "ściemniacz"
+    ],
+    "colour": "#1f6f4a",
+    "pins": [
+      {
+        "name": "VCC",
+        "port": "+",
+        "way": "power"
+      },
+      null,
+      null,
+      {
+        "name": "OUT",
+        "port": "X1",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "RV1:pot",
+        "label": "RV1 (PWM %)"
+      },
+      {
+        "key": "C1:value",
+        "label": "C1 (f)"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "NE555P",
+          "holes": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "f17",
+            "f16",
+            "f15",
+            "f14"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "R",
+          "value": "1k",
+          "holes": [
+            "B+15",
+            "j15"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "RV",
+          "value": "100k",
+          "holes": [
+            "f21",
+            "f20",
+            "f19"
+          ],
+          "ref": "RV1",
+          "pot": 50
+        },
+        {
+          "type": "1N4148",
+          "holes": [
+            "i21",
+            "i16"
+          ],
+          "ref": "D1"
+        },
+        {
+          "type": "1N4148",
+          "holes": [
+            "g16",
+            "g19"
+          ],
+          "ref": "D2"
+        },
+        {
+          "type": "C",
+          "value": "10n",
+          "holes": [
+            "a15",
+            "T-15"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "C",
+          "value": "10n",
+          "holes": [
+            "j17",
+            "B-17"
+          ],
+          "ref": "C2"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "T+17",
+            "T-17"
+          ],
+          "ref": "C3"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "d16"
+          ],
+          "ref": "X1"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "a14",
+          "T-14"
+        ],
+        [
+          "j14",
+          "B+14"
+        ],
+        [
+          "a17",
+          "T+16"
+        ],
+        [
+          "h15",
+          "h20"
+        ],
+        [
+          "d15",
+          "j16"
+        ]
+      ],
+      "volts": 5,
+      "lowest": "a"
+    }
+  }
+}
