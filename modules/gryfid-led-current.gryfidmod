@@ -1,0 +1,114 @@
+{
+  "format": "gryfidmod/1",
+  "words": {
+    "en": {
+      "name": "20 mA current source for LEDs",
+      "category": "Power",
+      "description": "Gives LEDs a steady current of 1.25 V / R1, 20 mA as made, whatever the supply voltage. Join the LEDs in series between OUT and GND. The supply has to be 3 V above the sum of their voltages."
+    },
+    "pl": {
+      "name": "Źródło prądu 20 mA dla diod",
+      "description": "Podaje na diody LED stały prąd 1,25 V / R1, fabrycznie 20 mA, bez względu na napięcie zasilania. Diody łącz szeregowo między OUT a GND. Zasilanie musi być o 3 V wyższe niż suma ich napięć.",
+      "category": "Zasilanie"
+    }
+  },
+  "module": {
+    "id": "gryfid-led-current",
+    "name": "Źródło prądu 20 mA dla diod",
+    "author": "Gryfid",
+    "description": "Podaje na diody LED stały prąd 1,25 V / R1, fabrycznie 20 mA, bez względu na napięcie zasilania. Diody łącz szeregowo między OUT a GND. Zasilanie musi być o 3 V wyższe niż suma ich napięć.",
+    "version": "1.0",
+    "category": "Zasilanie",
+    "tags": [
+      "LED",
+      "prąd",
+      "LM317"
+    ],
+    "colour": "#1d4f91",
+    "pins": [
+      {
+        "name": "IN",
+        "port": "+",
+        "way": "power"
+      },
+      null,
+      null,
+      {
+        "name": "OUT",
+        "port": "X1",
+        "way": "out"
+      },
+      {
+        "name": "GND",
+        "port": "-",
+        "way": "power"
+      },
+      null
+    ],
+    "knobs": [
+      {
+        "key": "R1:value",
+        "label": "R1 (I)"
+      }
+    ],
+    "board": {
+      "parts": [
+        {
+          "type": "LM317",
+          "holes": [
+            "e16",
+            "e15",
+            "e14"
+          ],
+          "ref": "U1"
+        },
+        {
+          "type": "R",
+          "value": "62R",
+          "holes": [
+            "c15",
+            "c18"
+          ],
+          "ref": "R1"
+        },
+        {
+          "type": "C",
+          "value": "100n",
+          "holes": [
+            "B+17",
+            "B-17"
+          ],
+          "ref": "C1"
+        },
+        {
+          "type": "PORT_OUT",
+          "value": "OUT",
+          "holes": [
+            "a18"
+          ],
+          "ref": "X1"
+        }
+      ],
+      "wires": [
+        [
+          "T+1",
+          "B+1"
+        ],
+        [
+          "T-2",
+          "B-2"
+        ],
+        [
+          "a14",
+          "T+14"
+        ],
+        [
+          "d16",
+          "d18"
+        ]
+      ],
+      "volts": 12,
+      "lowest": "a"
+    }
+  }
+}
